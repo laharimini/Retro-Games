@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     :root {
-      --bg: #050510;
-      --accent: #00ffcc;
-      --accent-soft: rgba(0, 255, 204, 0.1);
-      --accent2: #ff2fd0;
-      --text: #f5f5f5;
-      --muted: #888;
-      --error: #ff4b5c;
-      --success: #64ff7f;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #111827;                /* dark slate */
+      --accent: #2563eb;            /* primary blue */
+      --accent-soft: rgba(37, 99, 235, 0.15);
+      --accent2: #f97316;           /* orange accent */
+      --text: #f9fafb;              /* near-white */
+      --muted: #9ca3af;             /* grey */
+      --error: #dc2626;             /* red */
+      --success: #16a34a;           /* green */
+      --border: rgba(148, 163, 184, 0.5);
     }
 
     * {
@@ -25,7 +25,7 @@
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1a1030 0, #050510 55%, #000 100%);
+      background: #0f172a; /* solid dark */
       color: var(--text);
       display: flex;
       justify-content: center;
@@ -38,12 +38,10 @@
       max-width: 1100px;
       border-radius: 24px;
       padding: 24px 24px 32px;
-      background: linear-gradient(135deg, rgba(0, 255, 204, 0.06), rgba(255, 47, 208, 0.06));
+      background: #111827;
       border: 1px solid var(--border);
-      box-shadow:
-        0 0 40px rgba(0, 0, 0, 0.8),
-        0 0 120px rgba(0, 255, 204, 0.25);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
     }
 
     header {
@@ -59,7 +57,7 @@
       font-size: 2rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      text-shadow: 0 0 12px rgba(0, 255, 204, 0.6);
+      text-shadow: none; /* remove neon glow */
     }
 
     .title-block p {
@@ -70,21 +68,21 @@
 
     .pill {
       border-radius: 999px;
-      border: 1px solid rgba(0, 255, 204, 0.4);
+      border: 1px solid var(--border);
       padding: 6px 12px;
       font-size: 0.8rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(15, 23, 42, 0.9);
     }
 
     .pill-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #29ff85;
-      box-shadow: 0 0 8px #29ff85;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
     }
 
     nav {
@@ -98,7 +96,7 @@
       flex: 1 1 160px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(5, 5, 24, 0.9);
+      background: #020617;
       color: var(--text);
       padding: 10px 14px;
       font-size: 0.9rem;
@@ -120,23 +118,22 @@
     }
 
     .nav-btn:hover {
-      border-color: rgba(0, 255, 204, 0.7);
+      border-color: rgba(37, 99, 235, 0.8);
       transform: translateY(-1px);
-      box-shadow: 0 0 18px rgba(0, 255, 204, 0.25);
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.35);
     }
 
     .nav-btn.active {
       border-color: var(--accent);
-      background: radial-gradient(circle at top, rgba(0, 255, 204, 0.18), rgba(0, 0, 0, 0.9));
-      box-shadow:
-        0 0 18px rgba(0, 255, 204, 0.35),
-        inset 0 0 12px rgba(0, 0, 0, 0.8);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.5);
     }
 
     .content {
       border-radius: 20px;
       border: 1px solid var(--border);
-      background: rgba(3, 3, 15, 0.9);
+      background: #020617;
       padding: 18px;
       min-height: 450px;
     }
@@ -184,7 +181,7 @@
     .meta-chip {
       border-radius: 999px;
       padding: 3px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.8);
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -192,8 +189,8 @@
     }
 
     .meta-tip {
-      background: rgba(0, 255, 204, 0.05);
-      border: 1px dashed rgba(0, 255, 204, 0.5);
+      background: var(--accent-soft);
+      border: 1px dashed rgba(37, 99, 235, 0.8);
       padding: 8px 10px;
       border-radius: 12px;
       margin-top: 10px;
@@ -204,19 +201,19 @@
     .canvas-shell {
       border-radius: 20px;
       border: 1px solid var(--border);
-      background: radial-gradient(circle at top, rgba(0, 255, 204, 0.06), rgba(0, 0, 0, 0.95));
+      background: #020617;
       padding: 12px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
     }
 
     canvas {
       border-radius: 16px;
-      background: #02010b;
-      border: 1px solid rgba(0, 0, 0, 0.9);
+      background: #000000;
+      border: 1px solid rgba(15, 23, 42, 0.9);
       image-rendering: pixelated;
     }
 
@@ -245,7 +242,7 @@
     .btn {
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.72);
+      background: #020617;
       color: var(--text);
       padding: 6px 12px;
       cursor: pointer;
@@ -256,17 +253,18 @@
     }
 
     .btn:hover {
-      border-color: rgba(0, 255, 204, 0.8);
-      box-shadow: 0 0 16px rgba(0, 255, 204, 0.25);
+      border-color: rgba(37, 99, 235, 0.9);
+      box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
     }
 
     .btn.primary {
       border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(0, 255, 204, 0.18), rgba(0, 0, 0, 0.9));
+      background: var(--accent);
+      color: #ffffff;
     }
 
     select {
-      background: rgba(0, 0, 0, 0.8);
+      background: #020617;
       border-radius: 999px;
       border: 1px solid var(--border);
       padding: 4px 8px;
@@ -283,7 +281,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #02010b;
+      background: #020617;
     }
 
     .sudoku-cell {
@@ -294,17 +292,17 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       text-align: center;
-      background: rgba(0, 0, 0, 0.82);
+      background: #020617;
       border: none;
       color: var(--text);
       font-size: 1.1rem;
       outline: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      border-right: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      border-right: 1px solid rgba(148, 163, 184, 0.3);
     }
 
     .sudoku-input.fixed {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(15, 23, 42, 0.9);
       color: var(--accent);
       font-weight: 600;
     }
@@ -326,15 +324,15 @@
     }
 
     .sudoku-input.cell-wrong {
-      background: rgba(255, 75, 92, 0.18);
+      background: rgba(220, 38, 38, 0.25);
     }
 
     .sudoku-input.cell-correct {
-      background: rgba(100, 255, 127, 0.14);
+      background: rgba(22, 163, 74, 0.25);
     }
 
     .sudoku-input.cell-empty {
-      background: rgba(255, 191, 0, 0.12);
+      background: rgba(234, 179, 8, 0.25);
     }
 
     .sudoku-status {
@@ -426,7 +424,7 @@
             <div class="meta-chip">Classic</div>
           </div>
           <p>
-            Steer the snake through a neon grid and snack on glowing pellets.
+            Steer the snake through the grid and snack on red apples.
             Each bite adds a segment. The longer you get, the easier it is
             to crash into yourself.
           </p>
@@ -466,7 +464,7 @@
             and 3×3 block needs all digits from 1 to 9 exactly once.
           </p>
           <p>
-            The teal numbers are given. Fill in the rest and hit “Check” to
+            The blue numbers are given. Fill in the rest and hit “Check” to
             validate your progress.
           </p>
           <div class="meta-tip">
@@ -492,7 +490,7 @@
           </div>
         </div>
         <aside class="game-meta">
-          <h2>Neon Tower</h2>
+          <h2>Skyline Stack</h2>
           <div class="meta-chip-row">
             <div class="meta-chip">Arcade</div>
             <div class="meta-chip">Timing</div>
@@ -615,12 +613,14 @@
         drawSnakeBoard();
       }
 
+      // NEW: more realistic snake rendering
       function drawSnakeBoard() {
-        snakeCtx.fillStyle = "#050510";
+        // Background
+        snakeCtx.fillStyle = "#000000";
         snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
 
-        // Optional grid
-        snakeCtx.strokeStyle = "rgba(255,255,255,0.05)";
+        // Subtle grid
+        snakeCtx.strokeStyle = "rgba(148,163,184,0.1)";
         snakeCtx.lineWidth = 1;
         for (let x = 0; x <= snakeCanvas.width; x += tileSize) {
           snakeCtx.beginPath();
@@ -635,25 +635,66 @@
           snakeCtx.stroke();
         }
 
-        // Food
-        snakeCtx.fillStyle = "#ff2fd0";
-        snakeCtx.fillRect(
-          food.x * tileSize + 2,
-          food.y * tileSize + 2,
-          tileSize - 4,
-          tileSize - 4
-        );
+        // Food as a red apple-like circle
+        const foodRadius = tileSize / 2 - 3;
+        const fx = food.x * tileSize + tileSize / 2;
+        const fy = food.y * tileSize + tileSize / 2;
+        snakeCtx.fillStyle = "#ef4444";
+        snakeCtx.beginPath();
+        snakeCtx.arc(fx, fy, foodRadius, 0, Math.PI * 2);
+        snakeCtx.fill();
 
-        // Snake
+        // Snake as round segments
+        const segRadius = tileSize / 2 - 3;
         snake.forEach((seg, index) => {
+          const cx = seg.x * tileSize + tileSize / 2;
+          const cy = seg.y * tileSize + tileSize / 2;
+
           const isHead = index === 0;
-          snakeCtx.fillStyle = isHead ? "#00ffcc" : "#25c7a5";
-          snakeCtx.fillRect(
-            seg.x * tileSize + 2,
-            seg.y * tileSize + 2,
-            tileSize - 4,
-            tileSize - 4
-          );
+          snakeCtx.fillStyle = isHead ? "#15803d" : "#22c55e";
+          snakeCtx.beginPath();
+          snakeCtx.arc(cx, cy, segRadius, 0, Math.PI * 2);
+          snakeCtx.fill();
+
+          // Eyes on the head
+          if (isHead) {
+            snakeCtx.fillStyle = "#ffffff";
+            const eyeOffset = 4;
+
+            let exOffsetX = 0;
+            let exOffsetY = 0;
+            if (direction.x === 1) {        // moving right
+              exOffsetX = 2;
+            } else if (direction.x === -1) { // left
+              exOffsetX = -2;
+            } else if (direction.y === -1) { // up
+              exOffsetY = -2;
+            } else if (direction.y === 1) {  // down
+              exOffsetY = 2;
+            }
+
+            // Left eye
+            snakeCtx.beginPath();
+            snakeCtx.arc(
+              cx - eyeOffset + exOffsetX,
+              cy - eyeOffset + exOffsetY,
+              2,
+              0,
+              Math.PI * 2
+            );
+            snakeCtx.fill();
+
+            // Right eye
+            snakeCtx.beginPath();
+            snakeCtx.arc(
+              cx + eyeOffset + exOffsetX,
+              cy - eyeOffset + exOffsetY,
+              2,
+              0,
+              Math.PI * 2
+            );
+            snakeCtx.fill();
+          }
         });
       }
 
@@ -886,24 +927,26 @@
         stackAnimId = requestAnimationFrame(animateStack);
       }
 
+      // NEW: tower colors updated to match theme
       function drawStack() {
-        stackCtx.fillStyle = "#050510";
+        // Background
+        stackCtx.fillStyle = "#0f172a";
         stackCtx.fillRect(0, 0, stackCanvas.width, stackCanvas.height);
 
-        // Existing blocks
+        // Existing blocks – blue gradient
         stackBlocks.forEach((b, index) => {
           const t = index / (stackBlocks.length + 2);
           const gradient = stackCtx.createLinearGradient(b.x, b.y, b.x + b.width, b.y + b.height);
-          gradient.addColorStop(0, "#00ffcc");
-          gradient.addColorStop(1, "#ff2fd0");
+          gradient.addColorStop(0, "#3b82f6");
+          gradient.addColorStop(1, "#1d4ed8");
           stackCtx.fillStyle = gradient;
-          stackCtx.globalAlpha = 0.9 - t * 0.4;
+          stackCtx.globalAlpha = 0.95 - t * 0.4;
           stackCtx.fillRect(b.x, b.y, b.width, b.height);
         });
 
         stackCtx.globalAlpha = 1;
 
-        // Current block
+        // Current block – yellow/orange
         if (currentBlock) {
           const g2 = stackCtx.createLinearGradient(
             currentBlock.x,
@@ -911,8 +954,8 @@
             currentBlock.x + currentBlock.width,
             currentBlock.y + currentBlock.height
           );
-          g2.addColorStop(0, "#f5ff7a");
-          g2.addColorStop(1, "#00ffcc");
+          g2.addColorStop(0, "#facc15");
+          g2.addColorStop(1, "#fb923c");
           stackCtx.fillStyle = g2;
           stackCtx.fillRect(
             currentBlock.x,
@@ -977,3 +1020,4 @@
   </script>
 </body>
 </html>
+
