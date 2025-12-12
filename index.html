@@ -33,9 +33,17 @@
       padding: 24px;
     }
 
-    .shell {
+    .page {
       width: 100%;
       max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .shell {
+      width: 100%;
       border-radius: 24px;
       padding: 24px 24px 32px;
       background: #111827;
@@ -349,6 +357,28 @@
       color: var(--success);
     }
 
+    /* Centered footer */
+    .page-footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    /* Floating watermark */
+    .watermark {
+      position: fixed;
+      right: 10px;
+      bottom: 8px;
+      font-size: 0.7rem;
+      color: rgba(148, 163, 184, 0.75);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      pointer-events: none;
+    }
+
     /* Small screen tweaks */
     @media (max-width: 768px) {
       header {
@@ -367,149 +397,161 @@
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <div class="title-block">
-        <h1>Retro Vibes Arcade</h1>
-        <p>Three tiny browser games. No downloads, just vibes.</p>
-      </div>
-      <div class="pill">
-        <div class="pill-dot"></div>
-        <span>WEB · JS · 2D · PIXEL</span>
-      </div>
-    </header>
+  <div class="page">
+    <div class="shell">
+      <header>
+        <div class="title-block">
+          <h1>Retro Vibes Arcade</h1>
+          <p>Three tiny browser games. No downloads, just vibes.</p>
+        </div>
+        <div class="pill">
+          <div class="pill-dot"></div>
+          <span>WEB · JS · 2D · PIXEL</span>
+        </div>
+      </header>
 
-    <nav>
-      <button class="nav-btn active" data-target="snakeGame">
-        SNAKE / 01
-        <span>Arrow keys · Eat &amp; grow</span>
-      </button>
-      <button class="nav-btn" data-target="sudokuGame">
-        SUDOKU / 02
-        <span>9×9 · Logic puzzle</span>
-      </button>
-      <button class="nav-btn" data-target="stackGame">
-        BLOCK STACK / 03
-        <span>Click / Space to drop</span>
-      </button>
-    </nav>
+      <nav>
+        <button class="nav-btn active" data-target="snakeGame">
+          SNAKE / 01
+          <span>Arrow keys · Eat &amp; grow</span>
+        </button>
+        <button class="nav-btn" data-target="sudokuGame">
+          SUDOKU / 02
+          <span>9×9 · Logic puzzle</span>
+        </button>
+        <button class="nav-btn" data-target="stackGame">
+          BLOCK STACK / 03
+          <span>Click / Space to drop</span>
+        </button>
+      </nav>
 
-    <main class="content">
-      <!-- Snake -->
-      <section id="snakeGame" class="game-screen active">
-        <div class="game-panel">
-          <div class="canvas-shell">
-            <canvas id="snakeCanvas" width="400" height="400"></canvas>
-            <div class="status-row">
-              <div>Score: <strong id="snakeScore">0</strong></div>
-              <div>Speed:
-                <select id="snakeSpeed">
-                  <option value="200">Chill</option>
-                  <option value="140" selected>Normal</option>
-                  <option value="90">Spicy</option>
-                </select>
+      <main class="content">
+        <!-- Snake -->
+        <section id="snakeGame" class="game-screen active">
+          <div class="game-panel">
+            <div class="canvas-shell">
+              <canvas id="snakeCanvas" width="400" height="400"></canvas>
+              <div class="status-row">
+                <div>Score: <strong id="snakeScore">0</strong></div>
+                <div>Speed:
+                  <select id="snakeSpeed">
+                    <option value="200">Chill</option>
+                    <option value="140" selected>Normal</option>
+                    <option value="90">Spicy</option>
+                  </select>
+                </div>
+              </div>
+              <div class="control-row">
+                <button id="snakeStart" class="btn primary">Start / Reset</button>
+                <span>Controls: Arrow keys</span>
               </div>
             </div>
-            <div class="control-row">
-              <button id="snakeStart" class="btn primary">Start / Reset</button>
-              <span>Controls: Arrow keys</span>
+          </div>
+          <aside class="game-meta">
+            <h2>Snake Byte 88</h2>
+            <div class="meta-chip-row">
+              <div class="meta-chip">Arcade</div>
+              <div class="meta-chip">Reflex</div>
+              <div class="meta-chip">Classic</div>
             </div>
-          </div>
-        </div>
-        <aside class="game-meta">
-          <h2>Snake Byte 88</h2>
-          <div class="meta-chip-row">
-            <div class="meta-chip">Arcade</div>
-            <div class="meta-chip">Reflex</div>
-            <div class="meta-chip">Classic</div>
-          </div>
-          <p>
-            Steer the snake through the grid and snack on red apples.
-            Each bite adds a segment. The longer you get, the easier it is
-            to crash into yourself.
-          </p>
-          <p>
-            Pick your speed, survive as long as you can, and chase that
-            high score.
-          </p>
-          <div class="meta-tip">
-            Tip: Avoid hard turns when you are very long. Try to loop around
-            the board in big, smooth circles.
-          </div>
-        </aside>
-      </section>
+            <p>
+              Steer the snake through the grid and snack on red apples.
+              Each bite adds a segment. The longer you get, the easier it is
+              to crash into yourself.
+            </p>
+            <p>
+              Pick your speed, survive as long as you can, and chase that
+              high score.
+            </p>
+            <div class="meta-tip">
+              Tip: Avoid hard turns when you are very long. Try to loop around
+              the board in big, smooth circles.
+            </div>
+          </aside>
+        </section>
 
-      <!-- Sudoku -->
-      <section id="sudokuGame" class="game-screen">
-        <div class="game-panel">
-          <div class="canvas-shell">
-            <div id="sudokuGrid"></div>
-            <div class="control-row">
-              <button id="sudokuCheck" class="btn primary">Check</button>
-              <button id="sudokuReset" class="btn">Reset</button>
-              <span>Fill with digits 1–9</span>
+        <!-- Sudoku -->
+        <section id="sudokuGame" class="game-screen">
+          <div class="game-panel">
+            <div class="canvas-shell">
+              <div id="sudokuGrid"></div>
+              <div class="control-row">
+                <button id="sudokuCheck" class="btn primary">Check</button>
+                <button id="sudokuReset" class="btn">Reset</button>
+                <span>Fill with digits 1–9</span>
+              </div>
+              <div id="sudokuStatus" class="sudoku-status"></div>
             </div>
-            <div id="sudokuStatus" class="sudoku-status"></div>
           </div>
-        </div>
-        <aside class="game-meta">
-          <h2>Grid Runners</h2>
-          <div class="meta-chip-row">
-            <div class="meta-chip">Puzzle</div>
-            <div class="meta-chip">9×9</div>
-            <div class="meta-chip">Logic</div>
-          </div>
-          <p>
-            A clean 9×9 Sudoku with a single solution. Each row, column,
-            and 3×3 block needs all digits from 1 to 9 exactly once.
-          </p>
-          <p>
-            The blue numbers are given. Fill in the rest and hit “Check” to
-            validate your progress.
-          </p>
-          <div class="meta-tip">
-            Tip: Start with rows or columns that already have the most
-            numbers. Scan for “only possible number” spots.
-          </div>
-        </aside>
-      </section>
+          <aside class="game-meta">
+            <h2>Grid Runners</h2>
+            <div class="meta-chip-row">
+              <div class="meta-chip">Puzzle</div>
+              <div class="meta-chip">9×9</div>
+              <div class="meta-chip">Logic</div>
+            </div>
+            <p>
+              A clean 9×9 Sudoku with a single solution. Each row, column,
+              and 3×3 block needs all digits from 1 to 9 exactly once.
+            </p>
+            <p>
+              The blue numbers are given. Fill in the rest and hit “Check” to
+              validate your progress.
+            </p>
+            <div class="meta-tip">
+              Tip: Start with rows or columns that already have the most
+              numbers. Scan for “only possible number” spots.
+            </div>
+          </aside>
+        </section>
 
-      <!-- Block Stack -->
-      <section id="stackGame" class="game-screen">
-        <div class="game-panel">
-          <div class="canvas-shell">
-            <canvas id="stackCanvas" width="400" height="400"></canvas>
-            <div class="status-row">
-              <div>Level: <strong id="stackLevel">0</strong></div>
-              <div>Best: <strong id="stackBest">0</strong></div>
+        <!-- Block Stack -->
+        <section id="stackGame" class="game-screen">
+          <div class="game-panel">
+            <div class="canvas-shell">
+              <canvas id="stackCanvas" width="400" height="400"></canvas>
+              <div class="status-row">
+                <div>Level: <strong id="stackLevel">0</strong></div>
+                <div>Best: <strong id="stackBest">0</strong></div>
+              </div>
+              <div class="control-row">
+                <button id="stackRestart" class="btn primary">Restart Tower</button>
+                <span>Click canvas or press Space to drop</span>
+              </div>
             </div>
-            <div class="control-row">
-              <button id="stackRestart" class="btn primary">Restart Tower</button>
-              <span>Click canvas or press Space to drop</span>
+          </div>
+          <aside class="game-meta">
+            <h2>Skyline Stack</h2>
+            <div class="meta-chip-row">
+              <div class="meta-chip">Arcade</div>
+              <div class="meta-chip">Timing</div>
+              <div class="meta-chip">One Button</div>
             </div>
-          </div>
-        </div>
-        <aside class="game-meta">
-          <h2>Skyline Stack</h2>
-          <div class="meta-chip-row">
-            <div class="meta-chip">Arcade</div>
-            <div class="meta-chip">Timing</div>
-            <div class="meta-chip">One Button</div>
-          </div>
-          <p>
-            Blocks slide left and right. Drop each one on top of the tower.
-            Only the overlapping part survives – everything else gets sliced off.
-          </p>
-          <p>
-            The higher you go, the smaller your margin for error.
-          </p>
-          <div class="meta-tip">
-            Tip: Watch the edges more than the center. Lining up one side
-            consistently is easier than trying to be perfect.
-          </div>
-        </aside>
-      </section>
-    </main>
+            <p>
+              Blocks slide left and right. Drop each one on top of the tower.
+              Only the overlapping part survives – everything else gets sliced off.
+            </p>
+            <p>
+              The higher you go, the smaller your margin for error.
+            </p>
+            <div class="meta-tip">
+              Tip: Watch the edges more than the center. Lining up one side
+              consistently is easier than trying to be perfect.
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <!-- Centered footer -->
+    <div class="page-footer">
+      Created By <strong>Lahari Gummalla</strong>
+    </div>
+  </div>
+
+  <!-- Floating watermark -->
+  <div class="watermark">
+    Created By Lahari Gummalla
   </div>
 
   <script>
@@ -613,7 +655,7 @@
         drawSnakeBoard();
       }
 
-      // NEW: more realistic snake rendering
+      // Real-snake-style rendering
       function drawSnakeBoard() {
         // Background
         snakeCtx.fillStyle = "#000000";
@@ -927,7 +969,7 @@
         stackAnimId = requestAnimationFrame(animateStack);
       }
 
-      // NEW: tower colors updated to match theme
+      // Theme-matched tower drawing
       function drawStack() {
         // Background
         stackCtx.fillStyle = "#0f172a";
@@ -1020,4 +1062,3 @@
   </script>
 </body>
 </html>
-
